@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard | CHAPTERS Inventory</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  
+  <div class="wrapper">
+    <!-- Sidebar -->
+    <nav class="sidebar">
+      <div class="sidebar-header">
+        <h3>CHAPTERS</h3>
+        <small class="text-muted">Bookshop</small>
+      </div>
+      <ul class="nav flex-column">
+        <li class="nav-item">
+          <a class="nav-link active" href="dashboard.html"><i class="fas fa-home"></i> Dashboard</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="products.html"><i class="fas fa-box"></i> Products</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="categories.html"><i class="fas fa-tags"></i> Categories</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="suppliers.html"><i class="fas fa-truck"></i> Suppliers</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="stock.html"><i class="fas fa-clipboard-list"></i> Stock Mgmt</a>
+        </li>
+      </ul>
+      <div class="mt-auto p-3" style="position: absolute; bottom: 0; width: 100%;">
+        <hr class="border-secondary">
+        <div class="d-flex align-items-center mb-3">
+          <i class="fas fa-user-circle fa-2x text-muted me-2"></i>
+          <div>
+            <div id="usernameDisplay" class="fw-bold text-light">User</div>
+          </div>
+        </div>
+        <a href="#" id="logoutBtn" class="btn btn-outline-danger w-100 btn-sm"><i class="fas fa-sign-out-alt"></i> Logout</a>
+      </div>
+    </nav>
+
+    <!-- Page Content -->
+    <div class="content">
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Dashboard</h2>
+        <span class="text-muted" id="currentDate"></span>
+      </div>
+
+      <!-- Quick Stats -->
+      <div class="row mb-4">
+        <div class="col-md-3">
+          <div class="card p-3 text-center border-warning">
+            <h5 class="text-warning"><i class="fas fa-box"></i> Total Products</h5>
+            <h2 id="statProducts" class="mt-2">-</h2>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="card p-3 text-center border-info">
+            <h5 class="text-info"><i class="fas fa-tags"></i> Categories</h5>
+            <h2 id="statCategories" class="mt-2">-</h2>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="card p-3 text-center border-success">
+            <h5 class="text-success"><i class="fas fa-truck"></i> Suppliers</h5>
+            <h2 id="statSuppliers" class="mt-2">-</h2>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="card p-3 text-center border-danger">
+            <h5 class="text-danger"><i class="fas fa-exclamation-triangle"></i> Low Stock</h5>
+            <h2 id="statLowStock" class="mt-2">-</h2>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recent Activity / Stock Overview -->
+      <div class="row">
+        <div class="col-md-12">
+          <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+              <h5 class="mb-0">Inventory Overview</h5>
+              <a href="stock.html" class="btn btn-sm btn-primary">Manage Stock</a>
+            </div>
+            <div class="card-body">
+              <div class="table-responsive">
+                <table class="table table-hover table-dark">
+                  <thead>
+                    <tr>
+                      <th>Product</th>
+                      <th>SKU</th>
+                      <th>Stock Level</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="dashboardStockTable">
+                    <tr><td colspan="4" class="text-center">Loading...</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.css"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/dashboard.js"></script>
+</body>
+</html>
